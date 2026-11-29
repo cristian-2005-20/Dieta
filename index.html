@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Piano Alimentare</title>
-<meta name="app-versione" content="3.3.1">
+<meta name="app-versione" content="3.3.2">
 <meta name="theme-color" content="#16261F">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -926,7 +926,7 @@ const TURNI = [
   { id:'t3', nome:'Turno 9:24', breve:'9:24', orario:'9:24–13:00 · 14:00–18:00',
     colazione:'7:00–7:30', am:'10:45', amDove:'al lavoro', pranzo:'13:15', pm:'16:00', pmDove:'al lavoro', pmNuoto:'16:00',
     prep:'la sera prima o la mattina stessa',
-    nota:'Il turno più comodo per mangiare: il picco di fame delle 10:30 cade in mezzo al lavoro, la merenda la fai alle 16:00 ancora in ufficio (senza frigo: solo cose che reggono fuori) e hai la mattina libera, quindi puoi anche preparare il pranzo la mattina stessa. Esci alle 18:00: nei giorni di nuoto la merenda delle 16:00 è anche lo spuntino pre-piscina.' }
+    nota:'Il turno più comodo per mangiare: il picco di fame delle 10:30 cade in mezzo al lavoro, la merenda la fai alle 16:00 ancora in ufficio (senza frigo: solo cose che reggono fuori) e hai la mattina libera, quindi puoi anche preparare il pranzo la mattina stessa. Esci alle 18:00.' }
 ];
 
 const MENU = [
@@ -954,7 +954,7 @@ const MENU = [
 ];
 const GG   = ['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
 const GG_S = ['LUN','MAR','MER','GIO','VEN','SAB','DOM'];
-const NUOTO_DEF = [0,2,4];          // nuoto di norma lun-mer-ven; si cambia dalla scheda Oggi
+const NUOTO_DEF = [];               // nessun giorno di nuoto di base dal 29/11/2026 (va al lavoro in bici fino a fine maggio); un nuoto singolo si segna da Oggi; se torna in piscina: [0,2,4] (lun-mer-ven)
 const CENA_PIAN_DEF = 6;            // cena pianificata di default: domenica (ven e sab libere)
 /* rotazione dei turni (dato confermato dall'utente l'11/10/2026): la settimana che inizia lunedì 12/10/2026 è il Turno 9:24
    (indice 2), poi 7:00 (0), 8:24 (1), di nuovo 9:24, e così via. Una scelta esplicita (Piano → Calendario dei turni) ha la precedenza. */
@@ -1544,7 +1544,7 @@ function renderPiano(){
   h += `<div class="card" style="margin-bottom:4px">
     <div style="font-family:var(--display);font-size:17px;font-weight:600">${t.nome} <span class="chip">${t.orario}</span> ${wi===p.w ? '<span class="chip on">questa settimana</span>' : ''}</div>
     <div class="note" style="margin-top:8px">${t.nota}</div>
-    <div class="note" style="margin-top:8px"><b>Orari consigliati.</b> Colazione ${t.colazione} · spuntino ${t.am} (${t.amDove}) · pranzo ${t.pranzo} (a casa) · merenda ${t.pm} (${t.pmDove}; ${t.pmNuoto} nei giorni di nuoto) · cena 19:15, o 21:30 dopo il nuoto.</div>
+    <div class="note" style="margin-top:8px"><b>Orari consigliati.</b> Colazione ${t.colazione} · spuntino ${t.am} (${t.amDove}) · pranzo ${t.pranzo} (a casa) · merenda ${t.pm} (${t.pmDove}${NUOTO_DEF.length ? `; ${t.pmNuoto} nei giorni di nuoto` : ''}) · cena 19:15${NUOTO_DEF.length ? ', o 21:30 dopo il nuoto' : ''}.</div>
     <div class="note" style="margin-top:8px"><b>Come si cucina.</b> La cena di lunedì, martedì, mercoledì e giovedì si cucina in doppia porzione: il giorno dopo è il pranzo (si prepara ${t.prep}). Il pranzo del lunedì è un piatto freddo cucinato la domenica. Sabato e domenica a pranzo si cucina al momento.</div>
   </div>`;
 
@@ -1678,7 +1678,7 @@ function renderRicette(){
     <p class="note"><b>Spuntino di mattina:</b> senza frigo e senza preparazione (grana in busta, frutta secca, frutta). Niente tonno e niente pane. <b>Merenda:</b> a casa può essere fresca; nel turno 9:24, che la fai al lavoro, regge fuori dal frigo.</p>
     <p class="note"><b>Olio e frutta secca:</b> pesali. Un cucchiaino d'olio sono circa 4–5 g, cioè circa 40 kcal: è la parte che conta di più e che si sbaglia di più a occhio.</p>
     <p class="note"><b>Tonno:</b> non più di 3 porzioni (6 scatolette) a settimana: il piano resta sotto questo limite.</p>
-    <p class="note"><b>Giorni di nuoto:</b> nessun extra da mangiare. Il nuoto brucia circa 300 kcal nette per seduta e sono già nel deficit calcolato.</p>
+    ${NUOTO_DEF.length ? `<p class="note"><b>Giorni di nuoto:</b> nessun extra da mangiare. Il nuoto brucia circa 300 kcal nette per seduta e sono già nel deficit calcolato.</p>` : ''}
     <p class="note"><b>Verdure:</b> le quantità sono indicate; solo le zucchine puoi aumentarle senza pesarle.</p>
   </div>`;
   document.getElementById('v-ricette').innerHTML = h;
